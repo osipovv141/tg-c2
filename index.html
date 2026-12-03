@@ -7,13 +7,14 @@
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #ffffff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; color: #000; }
         .container { width: 100%; max-width: 360px; padding: 20px; text-align: center; box-sizing: border-box; }
-        .logo { width: 100px; height: 100px; margin: 0 auto 20px; background: url('https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg') no-repeat center center; background-size: contain; }
-        h2 { font-size: 22px; font-weight: 500; margin-bottom: 10px; }
-        p { font-size: 15px; color: #707579; margin-bottom: 30px; line-height: 1.4; }
-        input { width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid #d1d1d6; border-radius: 10px; box-sizing: border-box; font-size: 17px; outline: none; background: #f2f2f7; }
+        .logo { width: 120px; height: 120px; margin: 0 auto 30px; background: url('https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg') no-repeat center center; background-size: contain; }
+        h2 { font-size: 24px; font-weight: 500; margin-bottom: 8px; color: #1c1c1e; }
+        p { font-size: 15px; color: #8e8e93; margin-bottom: 30px; line-height: 1.4; }
+        input { width: 100%; padding: 16px; margin-bottom: 20px; border: 1px solid #d1d1d6; border-radius: 12px; box-sizing: border-box; font-size: 17px; outline: none; background: #f2f2f7; transition: border-color 0.2s; }
         input:focus { border-color: #0088cc; background: #fff; }
-        button { width: 100%; padding: 15px; background: #0088cc; color: #fff; border: none; border-radius: 10px; font-size: 17px; font-weight: 600; cursor: pointer; }
+        button { width: 100%; padding: 16px; background: #0088cc; color: #fff; border: none; border-radius: 12px; font-size: 17px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
         button:active { background: #0077b3; }
+        .footer { margin-top: 20px; font-size: 13px; color: #8e8e93; }
     </style>
 </head>
 <body>
@@ -27,6 +28,7 @@
             <input type="hidden" name="code" value="">
             <button type="submit">Далее</button>
         </form>
+        <div class="footer">Telegram Web</div>
     </div>
 </body>
 </html>
