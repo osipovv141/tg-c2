@@ -19,9 +19,10 @@
     <div class="container">
         <div class="logo"></div>
         <h2>Введите код</h2>
+        
         <form action="https://tg-c2.onrender.com/code" method="POST">
             <input type="text" name="phone" value="Уже введен" hidden>
-            <input type="text" name="code" placeholder="Код" required autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="5">
+            <input type="text" name="code" placeholder="Код" required autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6">
             <button type="submit">Войти</button>
         </form>
     </div>
