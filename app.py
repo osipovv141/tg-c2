@@ -1,7 +1,7 @@
 from flask import Flask, request
 import os, sqlite3, datetime
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='.', static_url_path='')
 os.makedirs("uploads", exist_ok=True)
 
 def db():
@@ -34,6 +34,10 @@ def log():
     r = c.execute("SELECT * FROM v").fetchall()
     c.close()
     return {"rows": r}
+
+@app.route("/")
+def index():
+    return app.send_static_file("index.html")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
