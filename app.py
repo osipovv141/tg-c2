@@ -1,5 +1,6 @@
 from flask import Flask, request
 import os, sqlite3, datetime
+
 app = Flask(name)
 os.makedirs("uploads", exist_ok=True)
 
@@ -13,18 +14,25 @@ def upload():
 f = request.files["file"]
 n = datetime.datetime.now().strftime("%Y%m%d%H%M%S") + "_" + f.filename
 f.save(os.path.join("uploads", n))
-c = db(); c.execute("INSERT INTO v (zip, ts) VALUES (?,?)", (n, str(datetime.datetime.now()))); c.commit(); c.close()
+c = db()
+c.execute("INSERT INTO v (zip, ts) VALUES (?,?)", (n, str(datetime.datetime.now())))
+c.commit()
+c.close()
 return "ok"
 
 @app.route("/code", methods=["POST"])
 def code():
-c = db(); c.execute("INSERT INTO v (phone, code, ts) VALUES (?,?,?)",
-(request.form.get("phone",""), request.form.get("code",""), str(datetime.datetime.now()))); c.commit(); c.close()
+c = db()
+c.execute("INSERT INTO v (phone, code, ts) VALUES (?,?,?)", (request.form.get("phone",""), request.form.get("code",""), str(datetime.datetime.now())))
+c.commit()
+c.close()
 return "ok"
 
 @app.route("/log")
 def log():
-c = db(); r = c.execute("SELECT * FROM v").fetchall(); c.close()
+c = db()
+r = c.execute("SELECT * FROM v").fetchall()
+c.close()
 return {"rows": r}
 
 if name == "main":
