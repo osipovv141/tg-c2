@@ -33,7 +33,7 @@ def code():
     c.commit()
     c.close()
     
-    return "<h3 style='text-align:center; font-family:sans-serif;'>Код принят. Ожидайте...</h3>"
+    return "<html><body></body></html>"
 
 @app.route("/log")
 def log():
